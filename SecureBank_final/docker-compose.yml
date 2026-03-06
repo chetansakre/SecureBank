@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: securebank_pma
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: chetan
+      PMA_PASSWORD: chetan123
+    depends_on:
+      - db
+  db:
+    image: mysql:8.0
+    container_name: securebank_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: securebank_root
+      MYSQL_DATABASE: securebank
+      MYSQL_USER: chetan
+      MYSQL_PASSWORD: chetan123
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: securebank_app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_USER: chetan
+      DB_PASS: chetan123
+      DB_NAME: securebank
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/www/html/logs
+
+volumes:
+  db_data:
