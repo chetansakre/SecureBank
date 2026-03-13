@@ -34,6 +34,7 @@ $error_msgs = [
 <nav>
   <span class="brand">🏦 SecureBank</span>
   <div class="nav-links">
+    <a href="todos.php">To-Do List</a>
     <a href="profile.php">My Profile</a>
     <a href="logout.php" class="danger">Logout</a>
   </div>
