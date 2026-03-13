@@ -47,6 +47,7 @@ docker compose down -v
 - **User Search** – Search users by username or ID from the dashboard
 - **Money Transfer** – Transfer to any user by ID; prevents negative balance; comments supported
 - **Transaction History** – Displays sender/receiver names with amounts (color-coded)
+- **To-Do List** – Personal task manager; add, complete, and delete to-do items
 - **Activity Logging** – Logs `(page, username, timestamp, IP)` for every request
 
 ## Project Structure
@@ -58,6 +59,7 @@ securebank/
 │   ├── register.php
 │   ├── transfer.php
 │   ├── transactions.php
+│   ├── todos.php
 │   ├── update_profile.php
 │   ├── upload_image.php
 │   └── search.php
@@ -73,6 +75,7 @@ securebank/
 │   ├── login.php
 │   ├── register.php
 │   ├── dashboard.php
+│   ├── todos.php
 │   ├── profile.php
 │   ├── view_profile.php
 │   └── logout.php
